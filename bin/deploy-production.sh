@@ -20,6 +20,10 @@ if grep -qE '^DB_CONNECTION=sqlite' "$APP/.env" && [ ! -f "$APP/database/databas
     exit 1
 fi
 
+# PHP2Shell (CVE-2026-109618 / CVE-2026-109619): nadogradi PHP, upiši ublažavanje i
+# zaustavi deploy ako php-fpm nije zakrpljen. Detalji u bin/php2shell-guard.sh.
+bash "$APP/bin/php2shell-guard.sh"
+
 php artisan down --render="errors::503" --retry=15 || true
 trap 'cd "$APP" && php artisan up || true' EXIT
 
