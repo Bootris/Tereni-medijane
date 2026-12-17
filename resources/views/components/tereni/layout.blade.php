@@ -179,6 +179,11 @@
             font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: .08em;
             text-transform: uppercase; }
         footer.site nav a:hover { opacity: 1; color: var(--signal); }
+        /* this layout has no Tailwind: plain styles for the studio-mark component */
+        footer.site .studio { flex-basis: 100%; }
+        footer.site .studio-mark { display: inline-flex; align-items: center; gap: .35rem;
+            font-size: 11px; color: inherit; text-decoration: none; opacity: .5; transition: opacity .3s; }
+        footer.site .studio-mark:hover, footer.site .studio-mark:focus-visible { opacity: 1; }
 
         @media (max-width: 640px) {
             /* Two-row header would eat a phone screen - scroll it away there. */
@@ -251,6 +256,7 @@
                 <a href="{{ route('tereni.privacy') }}">Privatnost</a>
                 <a href="{{ route('tereni.terms') }}">Uslovi</a>
             </nav>
+            <div class="studio"><x-studio-mark class="studio-mark" /></div>
         </div>
     </footer>
 

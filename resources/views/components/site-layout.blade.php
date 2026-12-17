@@ -221,6 +221,9 @@
                 <p>© {{ date('Y') }} {{ $siteName }}. {{ __('lawyer.footer.rights') }}</p>
                 <p>{{ __('lawyer.footer.disclaimer') }}</p>
             </div>
+            <div class="mx-auto flex max-w-7xl justify-center px-6 pb-5 text-navy-200 sm:justify-end">
+                <x-studio-mark />
+            </div>
         </div>
     </footer>
 

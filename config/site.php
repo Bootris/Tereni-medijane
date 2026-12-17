@@ -118,4 +118,17 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Studio signature
+    |--------------------------------------------------------------------------
+    | The small "MVP Project" mark in the footer (<x-studio-mark />). It links
+    | to the studio's portfolio once MVP_PROJECT_URL is set; empty = plain text.
+    */
+
+    'studio' => [
+        'name' => 'MVP Project',
+        'url' => env('MVP_PROJECT_URL'),
+    ],
+
 ];
